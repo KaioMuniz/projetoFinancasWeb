@@ -1,0 +1,97 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-3">
+
+    <h3 class="mb-4">Consulta de Movimentações Financeiras</h3>
+
+    <!-- Mensagens de feedback -->
+    <div class="alert alert-success" *ngIf="mensagemSucesso()">
+        <strong>{{ mensagemSucesso() }}</strong>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="mensagemErro()">
+        <strong>{{ mensagemErro() }}</strong>
+    </div>
+
+    <!-- Totais e saldo -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <div class="card border-success bg-success shadow-sm">
+                <div class="card-body text-white">
+                    <h6 class="card-title">Total de ENTRADAS</h6>
+                    <p class="card-text fs-5">
+                        <strong>{{ totalEntradas() | currency:'BRL' }}</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-danger bg-danger shadow-sm">
+                <div class="card-body text-white">
+                    <h6 class="card-title">Total de SAÍDAS</h6>
+                    <p class="card-text fs-5">
+                        <strong>{{ totalSaidas() | currency:'BRL' }}</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-primary bg-primary shadow-sm">
+                <div class="card-body text-white">
+                    <h6 class="card-title">Saldo</h6>
+                    <p class="card-text fs-5">
+                        <strong>
+                            {{ saldo() | currency:'BRL' }}
+                            <span *ngIf="saldo() >= 0">(Positivo)</span>
+                            <span *ngIf="saldo() < 0">(Negativo)</span>
+                        </strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabela -->
+    <div class="table-responsive">
+        <table class="table table-hover align-middle shadow-sm">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Data</th>
+                    <th>Valor</th>
+                    <th>Tipo</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let movimentacao of movimentacoes()">
+                    <td>{{ movimentacao.nome | uppercase }}</td>
+                    <td>{{ movimentacao.data[2] }}/{{ movimentacao.data[1] }}/{{ movimentacao.data[0] }}</td>
+                    <td>{{ movimentacao.valor | currency: 'BRL' }}</td>
+                    <td>
+                        <span class="badge bg-{{ movimentacao.tipo === 'ENTRADA' ? 'success' : 'danger' }}">
+                            {{ movimentacao.tipo | uppercase}}
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-outline-primary me-1"
+                            [routerLink]="['/editar-financas', movimentacao.id]">
+                            Editar
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" 
+                            (click)="onDelete(movimentacao)">
+                            Excluir
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="5" class="fw-bold">
+                        Total de registros: {{ movimentacoes().length }}
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

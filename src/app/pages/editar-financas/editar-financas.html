@@ -1,0 +1,77 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-4">
+    <h3 class="mb-4">Atualização de Movimentação Financeira</h3>
+
+    <div class="alert alert-success" *ngIf="mensagemSucesso()">
+        <strong>{{ mensagemSucesso() }}</strong>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="mensagemErro()">
+        <strong>{{ mensagemErro() }}</strong>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <!-- Nome -->
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" class="form-control" formControlName="nome"
+                placeholder="Digite o nome da movimentação" />
+            <div class="text-danger" *ngIf="form.get('nome')?.touched && form.get('nome')?.invalid">
+                Por favor, informe o nome da movimentação.
+            </div>
+        </div>
+
+        <!-- Data -->
+        <div class="mb-3">
+            <label for="data" class="form-label">Data</label>
+            <input type="date" class="form-control" formControlName="data" />
+            <div class="text-danger" *ngIf="form.get('data')?.touched && form.get('data')?.invalid">
+                Por favor, informe a data da movimentação.
+            </div>
+        </div>
+
+        <!-- Valor -->
+        <div class="mb-3">
+            <label for="valor" class="form-label">Valor</label>
+            <input type="number" class="form-control" formControlName="valor" />
+            <div class="text-danger" *ngIf="form.get('valor')?.touched && form.get('valor')?.invalid">
+                Por favor, informe o valor da movimentação.
+            </div>
+        </div>
+
+        <!-- Tipo -->
+        <div class="mb-3">
+            <label for="tipo" class="form-label">Tipo</label>
+            <select class="form-select" formControlName="tipo">
+                <option value="">Selecione</option>
+                <option value="ENTRADA">Entrada (Valor a receber)</option>
+                <option value="SAIDA">Saída (Valor a pagar)</option>
+            </select>
+            <div class="text-danger" *ngIf="form.get('tipo')?.touched && form.get('tipo')?.invalid">
+                Por favor, selecione o tipo da movimentação.
+            </div>
+        </div>
+
+        <!-- Categoria -->
+        <div class="mb-3">
+            <label for="categoriaId" class="form-label">Categoria</label>
+            <select class="form-select" formControlName="categoriaId">
+                <option value="">Selecione uma categoria</option>
+                <option *ngFor="let categoria of categorias()" [value]="categoria.id">
+                    {{ categoria.nome }}
+                </option>
+            </select>
+             <div class="text-danger" *ngIf="form.get('categoriaId')?.touched && form.get('categoriaId')?.invalid">
+            Por favor, selecione a categoria da movimentação.
+        </div>
+        </div>
+
+        <!-- Botão -->
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+            Salvar alterações
+        </button>
+
+    </form>
+</div>
